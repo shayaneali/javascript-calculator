@@ -108,6 +108,25 @@ let display = document.getElementById("display");
         document.getElementById("history").innerText = "1/" + raw + " = " + result;
     }
 
+    // Factorial: replaces the display with the factorial of the
+    // current value; Error on empty, non-integer, negative or
+    // too-large input (170! is the largest factorial that fits in
+    // a double — 171! overflows to Infinity). The history line
+    // shows the factorial, e.g. 5! = 120.
+    function factorialDisplay() {
+        const raw = display.innerText.trim();
+        const value = Number(raw);
+        if (!raw || Number.isNaN(value) || !Number.isInteger(value) || value < 0 || value > 170) {
+            display.innerText = "Error";
+            return;
+        }
+        let result = 1;
+        for (let i = 2; i <= value; i++) result *= i;
+        result = roundResult(result);
+        display.innerText = String(result);
+        document.getElementById("history").innerText = raw + "! = " + result;
+    }
+
     // Percentage: converts the current entry/result to its percentage
     // (divides by 100) and shows the conversion in the history line.
     // Non-numeric displays ("Error", expressions) are ignored.
@@ -219,6 +238,8 @@ let display = document.getElementById("display");
             press(e.key);
         } else if (e.key === "%") {
             percentDisplay();
+        } else if (e.key === "!") {
+            factorialDisplay();
         } else if (e.key === "Enter" || e.key === "=") {
             e.preventDefault();
             calculate();
