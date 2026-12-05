@@ -93,6 +93,21 @@ let display = document.getElementById("display");
         document.getElementById("history").innerText = "10^" + raw + " = " + result;
     }
 
+    // Log base 10: replaces the display with log₁₀ of the current
+    // value; Error on empty, non-numeric or non-positive input.
+    // The history line shows the log, e.g. log₁₀(100) = 2.
+    function log10Display() {
+        const raw = display.innerText.trim();
+        const value = Number(raw);
+        if (!raw || Number.isNaN(value) || value <= 0) {
+            display.innerText = "Error";
+            return;
+        }
+        const result = roundResult(Math.log10(value));
+        display.innerText = String(result);
+        document.getElementById("history").innerText = "log₁₀(" + raw + ") = " + result;
+    }
+
     // Reciprocal: replaces the display with the reciprocal of the
     // current value; Error on zero or invalid input. The history line
     // shows the reciprocal, e.g. 1/4 = 0.25.
