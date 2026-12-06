@@ -12,7 +12,7 @@
     <div class="contain">
         <div class="theme-row"><button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ Light</button> <button class="theme-btn" id="helpBtn" onclick="openHelp()" aria-label="Keyboard shortcuts help">? Help</button></div>
         <div class="in-cont" id="display"></div>
-        <div class="history-row"><button class="history-btn" id="historyBtn" onclick="toggleHistory()">Hide history</button> <button class="history-btn" id="copyHistoryBtn" onclick="copyHistory()">Copy history</button> <button class="history-btn" id="clearHistoryBtn" onclick="clearHistory()">Clear history</button></div>
+        <div class="history-row"><button class="history-btn" id="historyBtn" onclick="toggleHistory()">Hide history</button> <button class="history-btn" id="copyHistoryBtn" onclick="copyHistory()">Copy history</button> <button class="history-btn" id="clearHistoryBtn" onclick="clearHistory()">Clear history</button> <button class="history-btn" id="roundBtn" onclick="toggleRounding()" aria-pressed="false" title="Result precision: 2 decimal places (tap for 4)">2 dp</button></div>
         <div class="history" id="history" title="Last 5 calculations"></div>
         <div class="copy-row"><button class="copy-btn" id="copyBtn" onclick="copyResult()">COPY</button></div>
 
@@ -79,6 +79,7 @@
                 <tr><td><kbd>Backspace</kbd></td><td>Delete last character</td></tr>
                 <tr><td><kbd>Esc</kbd></td><td>Clear display</td></tr>
                 <tr><td><kbd>?</kbd></td><td>Open this help</td></tr>
+                <tr><td><kbd>2 dp</kbd> / <kbd>4 dp</kbd></td><td>Switch result display between 2 and 4 decimal places</td></tr>
             </table>
         </div>
     </div>
