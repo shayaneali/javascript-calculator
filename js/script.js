@@ -10,13 +10,42 @@ let display = document.getElementById("display");
         press(String(Math.PI));
     }
 
-    // Round results to 10 decimal places so binary floating-point
-    // artefacts (e.g. 0.1 + 0.2 = 0.30000000000000004) display cleanly.
+    // Result precision: results display rounded to the chosen number of
+    // decimal places (2 or 4, switched with the 2 dp / 4 dp toggle above
+    // the keypad). Rounding here also keeps binary floating-point
+    // artefacts (e.g. 0.1 + 0.2 = 0.30000000000000004) from showing.
+    // The choice is saved in localStorage and restored on load.
+    const ROUND_KEY = "calc_result_decimals";
+    let resultDecimals = 2;
+    try {
+        const savedDecimals = Number(localStorage.getItem(ROUND_KEY));
+        if (savedDecimals === 2 || savedDecimals === 4) resultDecimals = savedDecimals;
+    } catch (e) {}
     function roundResult(value) {
         return typeof value === 'number' && Number.isFinite(value)
-            ? parseFloat(value.toFixed(10))
+            ? parseFloat(value.toFixed(resultDecimals))
             : value;
     }
+    // Rounding toggle: switches result display between 2 and 4 decimal
+    // places. It applies to the next calculation; a number already on
+    // the display is re-rounded to the new precision where possible.
+    function toggleRounding() {
+        resultDecimals = resultDecimals === 2 ? 4 : 2;
+        try { localStorage.setItem(ROUND_KEY, String(resultDecimals)); } catch (e) {}
+        renderRoundBtn();
+        const current = Number(display.innerText.trim());
+        if (display.innerText.trim() && Number.isFinite(current)) {
+            display.innerText = String(roundResult(current));
+        }
+    }
+    function renderRoundBtn() {
+        const btn = document.getElementById("roundBtn");
+        if (!btn) return;
+        btn.textContent = resultDecimals + " dp";
+        btn.setAttribute("aria-pressed", resultDecimals === 4 ? "true" : "false");
+        btn.title = "Result precision: " + resultDecimals + " decimal places (tap for " + (resultDecimals === 2 ? 4 : 2) + ")";
+    }
+    renderRoundBtn();
 
     function calculate() {
         const expr = display.innerText.trim();
