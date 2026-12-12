@@ -13,7 +13,7 @@
         <div class="theme-row"><button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ Light</button> <button class="theme-btn" id="helpBtn" onclick="openHelp()" aria-label="Keyboard shortcuts help">? Help</button></div>
         <div class="in-cont" id="display"></div>
         <div class="history-row"><button class="history-btn" id="historyBtn" onclick="toggleHistory()">Hide history</button> <button class="history-btn" id="copyHistoryBtn" onclick="copyHistory()">Copy history</button> <button class="history-btn" id="clearHistoryBtn" onclick="clearHistory()">Clear history</button> <button class="history-btn" id="roundBtn" onclick="toggleRounding()" aria-pressed="false" title="Result precision: 2 decimal places (tap for 4)">2 dp</button></div>
-        <div class="history" id="history" title="Last 5 calculations"></div>
+        <div class="history" id="history" title="Last 5 calculations"></div><div id="memoryDisplay" aria-live="polite">Memory: 0</div>
         <div class="copy-row"><button class="copy-btn" id="copyBtn" onclick="copyResult()">COPY</button></div>
 
         <div class="btns">
@@ -49,6 +49,8 @@
              <button onclick="reciprocalDisplay()">1/x</button>
              <button onclick="factorialDisplay()" aria-label="Factorial">n!</button>
              <button onclick="pressPi()" aria-label="Pi">π</button>
+             <button onclick="trigDisplay('sin')">sin</button><button onclick="trigDisplay('cos')">cos</button><button onclick="trigDisplay('tan')">tan</button><button onclick="lnDisplay()">ln</button>
+             <button onclick="randomDisplay()" aria-label="Random number">Rand</button>
            
              <button onclick="removeChar()" class="backspace-btn" aria-label="Backspace">⌫</button>
 
@@ -64,6 +66,16 @@
         </div>
     </div>
 
+    <div class="converter-panel">
+      <div><label>Length <input id="lengthInput" type="number" step="any"></label>
+      <select id="lengthFrom"><option value="m">m</option><option value="ft">ft</option><option value="km">km</option><option value="mi">mi</option></select> →
+      <select id="lengthTo"><option value="ft">ft</option><option value="m">m</option><option value="mi">mi</option><option value="km">km</option></select>
+      <button type="button" onclick="convertLength()">Convert</button> <span id="lengthResult"></span></div>
+      <div><label>Weight <input id="weightInput" type="number" step="any"></label>
+      <select id="weightFrom"><option value="kg">kg</option><option value="lb">lb</option></select> →
+      <select id="weightTo"><option value="lb">lb</option><option value="kg">kg</option></select>
+      <button type="button" onclick="convertWeight()">Convert</button> <span id="weightResult"></span></div>
+    </div>
     <!-- keyboard shortcuts help modal -->
     <div class="modal-overlay hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
         <div class="modal">
