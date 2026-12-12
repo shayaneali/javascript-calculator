@@ -409,3 +409,16 @@ let display = document.getElementById("display");
         try { visible = localStorage.getItem(HISTORY_VISIBLE_KEY) !== "hidden"; } catch (e) {}
         applyHistoryVisibility(visible);
     })();
+
+// Trig (degrees), natural log, random number, length/weight converters, memory display.
+function currentValue(){const v=Number(display.innerText.trim());return display.innerText.trim()&&Number.isFinite(v)?v:NaN;}
+function setResult(label,value){if(!Number.isFinite(value)){display.innerText="Error";return;}const r=roundResult(value);display.innerText=String(r);document.getElementById("history").innerText=label+" = "+r;}
+function trigDisplay(fn){const v=currentValue();if(Number.isNaN(v)){display.innerText="Error";return;}setResult(fn+"("+v+"°)",Math[fn](v*Math.PI/180));}
+function lnDisplay(){const v=currentValue();if(!(v>0)){display.innerText="Error";return;}setResult("ln("+v+")",Math.log(v));}
+function randomDisplay(){setResult("Random",Math.random());}
+function convertLength(){const v=Number(document.getElementById("lengthInput").value);const f={m:1,ft:0.3048,km:1000,mi:1609.344};const from=document.getElementById("lengthFrom").value,to=document.getElementById("lengthTo").value;if(!Number.isFinite(v))return;const r=v*f[from]/f[to];document.getElementById("lengthResult").textContent="= "+roundResult(r)+" "+to;display.innerText=String(roundResult(r));}
+function convertWeight(){const v=Number(document.getElementById("weightInput").value);const from=document.getElementById("weightFrom").value,to=document.getElementById("weightTo").value;if(!Number.isFinite(v))return;const kg=from==="kg"?v:v*0.45359237;const r=to==="kg"?kg:kg/0.45359237;document.getElementById("weightResult").textContent="= "+roundResult(r)+" "+to;display.innerText=String(roundResult(r));}
+function updateMemoryDisplay(){const el=document.getElementById("memoryDisplay");if(el)el.textContent="Memory: "+memory;}
+document.querySelectorAll(".btns button").forEach(b=>{if(["MC","MR","M+","M-"].includes(b.textContent.trim()))b.addEventListener("click",updateMemoryDisplay);});
+updateMemoryDisplay();
+
