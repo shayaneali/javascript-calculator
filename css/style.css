@@ -242,4 +242,4 @@ body.light .modal kbd {
     background-color: #d9d9d9;
     color: #111111;
 }
- 
+.converter-panel{margin:1rem auto;text-align:center;line-height:2}.converter-panel input{width:90px}#memoryDisplay{text-align:center;opacity:.85;margin:.3rem}
