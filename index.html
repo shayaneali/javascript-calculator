@@ -75,6 +75,10 @@
       <select id="weightFrom"><option value="kg">kg</option><option value="lb">lb</option></select> →
       <select id="weightTo"><option value="lb">lb</option><option value="kg">kg</option></select>
       <button type="button" onclick="convertWeight()">Convert</button> <span id="weightResult"></span></div>
+      <div><label>Temperature <input id="tempInput" type="number" step="any"></label>
+      <select id="tempFrom" aria-label="Convert temperature from"><option value="C">°C</option><option value="F">°F</option></select> →
+      <select id="tempTo" aria-label="Convert temperature to"><option value="F">°F</option><option value="C">°C</option></select>
+      <button type="button" onclick="convertTemperature()">Convert</button> <span id="tempResult" aria-live="polite"></span></div>
     </div>
     <!-- keyboard shortcuts help modal -->
     <div class="modal-overlay hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
