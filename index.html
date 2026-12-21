@@ -80,6 +80,17 @@
       <select id="tempTo" aria-label="Convert temperature to"><option value="F">°F</option><option value="C">°C</option></select>
       <button type="button" onclick="convertTemperature()">Convert</button> <span id="tempResult" aria-live="polite"></span></div>
     </div>
+
+    <!-- percentage calculator mode -->
+    <div class="converter-panel percentage-panel">
+      <h2>Percentage calculator</h2>
+      <div><label><input id="percentInput" type="number" step="any" aria-label="Percent"> % of</label>
+      <label><input id="percentOfInput" type="number" step="any" aria-label="Number"></label>
+      <button type="button" onclick="calculatePercentOf()">Calculate</button> <span id="percentOfResult" aria-live="polite"></span></div>
+      <div><label>Change from <input id="changeFromInput" type="number" step="any"></label>
+      <label>to <input id="changeToInput" type="number" step="any"></label>
+      <button type="button" onclick="calculatePercentChange()">Calculate</button> <span id="percentChangeResult" aria-live="polite"></span></div>
+    </div>
     <!-- keyboard shortcuts help modal -->
     <div class="modal-overlay hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
         <div class="modal">

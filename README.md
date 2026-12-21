@@ -16,6 +16,7 @@ https://shayaneali.github.io/javascript-calculator/
 ## Features
 - Basic arithmetic: add, subtract, multiply, divide, plus exponent support via the ^ button (e.g. 2^3 = 8)
 - Percentage button (%) that converts the current entry or result to its percentage (divides by 100), with the conversion shown in the history line
+- Percentage calculator mode panel: percent of a number (e.g. 15% of 200 = 30) and percentage increase/decrease between two values (e.g. 80 → 100 = 25% increase), with results shown on the main display and saved to history
 - Plus/minus button (+/-) that flips the sign of the current entry or result
 - Results are rounded to 10 decimal places, so floating-point artefacts like 0.1 + 0.2 display as 0.3 (the history line shows the same rounded value)
 - Backspace button (⌫) that deletes the last character of the current entry (an "Error" display is cleared instead), plus a clear button (CLEAR)
