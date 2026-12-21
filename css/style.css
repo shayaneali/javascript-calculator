@@ -243,3 +243,9 @@ body.light .modal kbd {
     color: #111111;
 }
 .converter-panel{margin:1rem auto;text-align:center;line-height:2}.converter-panel input{width:90px}#memoryDisplay{text-align:center;opacity:.85;margin:.3rem}
+
+/* Percentage calculator mode panel */
+.percentage-panel{color:#c7c7c7}
+.percentage-panel h2{font-size:18px;margin-bottom:.25rem}
+.percentage-panel button{width:auto;height:32px;padding:0 16px;border-radius:16px;font-size:14px}
+body.light .percentage-panel{color:#111111}
