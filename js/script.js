@@ -423,3 +423,43 @@ function updateMemoryDisplay(){const el=document.getElementById("memoryDisplay")
 document.querySelectorAll(".btns button").forEach(b=>{if(["MC","MR","M+","M-"].includes(b.textContent.trim()))b.addEventListener("click",updateMemoryDisplay);});
 updateMemoryDisplay();
 
+
+// Percentage calculator mode: percent of a number, and percentage
+// increase/decrease between two values. Results also go to the main
+// display, like the length/weight/temperature converters above.
+function calculatePercentOf() {
+    const percentRaw = document.getElementById("percentInput").value.trim();
+    const numberRaw = document.getElementById("percentOfInput").value.trim();
+    const percent = Number(percentRaw);
+    const number = Number(numberRaw);
+    const out = document.getElementById("percentOfResult");
+    if (percentRaw === "" || numberRaw === "" || !Number.isFinite(percent) || !Number.isFinite(number)) {
+        out.textContent = "Enter a percent and a number";
+        return;
+    }
+    const result = roundResult(percent / 100 * number);
+    out.textContent = "= " + result;
+    display.innerText = String(result);
+    addToHistory(percent + "% of " + number + " = " + result);
+}
+
+function calculatePercentChange() {
+    const fromRaw = document.getElementById("changeFromInput").value.trim();
+    const toRaw = document.getElementById("changeToInput").value.trim();
+    const from = Number(fromRaw);
+    const to = Number(toRaw);
+    const out = document.getElementById("percentChangeResult");
+    if (fromRaw === "" || toRaw === "" || !Number.isFinite(from) || !Number.isFinite(to)) {
+        out.textContent = "Enter both values";
+        return;
+    }
+    if (from === 0) {
+        out.textContent = "Cannot calculate percentage change from 0";
+        return;
+    }
+    const change = roundResult((to - from) / Math.abs(from) * 100);
+    const label = change > 0 ? "increase" : change < 0 ? "decrease" : "no change";
+    out.textContent = "= " + Math.abs(change) + "% " + label;
+    display.innerText = String(change);
+    addToHistory(from + " → " + to + " = " + Math.abs(change) + "% " + label);
+}
