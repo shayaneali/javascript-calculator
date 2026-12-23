@@ -91,6 +91,16 @@
       <label>to <input id="changeToInput" type="number" step="any"></label>
       <button type="button" onclick="calculatePercentChange()">Calculate</button> <span id="percentChangeResult" aria-live="polite"></span></div>
     </div>
+    <!-- quadratic equation solver -->
+    <div class="converter-panel quadratic-panel">
+      <h2>Quadratic equation solver</h2>
+      <p>Solve ax² + bx + c = 0</p>
+      <div><label>a <input id="quadAInput" type="number" step="any" aria-label="Coefficient a"></label>
+      <label>b <input id="quadBInput" type="number" step="any" aria-label="Coefficient b"></label>
+      <label>c <input id="quadCInput" type="number" step="any" aria-label="Coefficient c"></label>
+      <button type="button" onclick="solveQuadratic()">Solve</button></div>
+      <div id="quadraticResult" aria-live="polite"></div>
+    </div>
     <!-- keyboard shortcuts help modal -->
     <div class="modal-overlay hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
         <div class="modal">
