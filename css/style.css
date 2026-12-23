@@ -249,3 +249,10 @@ body.light .modal kbd {
 .percentage-panel h2{font-size:18px;margin-bottom:.25rem}
 .percentage-panel button{width:auto;height:32px;padding:0 16px;border-radius:16px;font-size:14px}
 body.light .percentage-panel{color:#111111}
+
+/* Quadratic equation solver panel */
+.quadratic-panel{color:#c7c7c7}
+.quadratic-panel h2{font-size:18px;margin-bottom:.25rem}
+.quadratic-panel input{width:70px}
+.quadratic-panel button{width:auto;height:32px;padding:0 16px;border-radius:16px;font-size:14px}
+body.light .quadratic-panel{color:#111111}
