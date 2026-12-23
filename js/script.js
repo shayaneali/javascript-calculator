@@ -268,6 +268,9 @@ let display = document.getElementById("display");
     // Backspace deletes, Escape clears. "?" opens the shortcuts help;
     // while the help modal is open, keys do not type and Escape closes it.
     document.addEventListener("keydown", function (e) {
+        // Typing in a panel input (converters, percentage, quadratic)
+        // must not also type into the main calculator display.
+        if (e.target && ["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
         var helpModal = document.getElementById("helpModal");
         var helpOpen = helpModal && !helpModal.classList.contains("hidden");
         if (e.key === "?") {
@@ -462,4 +465,43 @@ function calculatePercentChange() {
     out.textContent = "= " + Math.abs(change) + "% " + label;
     display.innerText = String(change);
     addToHistory(from + " → " + to + " = " + Math.abs(change) + "% " + label);
+}
+
+// Quadratic equation solver: enter a, b and c for ax² + bx + c = 0.
+// Shows both real roots, one repeated root when the discriminant is
+// zero, and a clear message when there are no real roots. The result
+// also goes to the main display and the history list.
+function solveQuadratic() {
+    const raws = ["quadAInput", "quadBInput", "quadCInput"]
+        .map(id => document.getElementById(id).value.trim());
+    const [a, b, c] = raws.map(Number);
+    const out = document.getElementById("quadraticResult");
+    if (raws.some(raw => raw === "") || ![a, b, c].every(Number.isFinite)) {
+        out.textContent = "Enter values for a, b and c";
+        return;
+    }
+    if (a === 0) {
+        out.textContent = "a cannot be 0 — that is not a quadratic equation";
+        return;
+    }
+    const discriminant = b * b - 4 * a * c;
+    const equation = a + "x² + " + b + "x + " + c + " = 0";
+    if (discriminant < 0) {
+        out.textContent = "No real roots (discriminant = " + roundResult(discriminant) + ")";
+        addToHistory(equation + " → no real roots");
+        return;
+    }
+    if (discriminant === 0) {
+        const root = roundResult(-b / (2 * a));
+        out.textContent = "One repeated root: x = " + root;
+        display.innerText = String(root);
+        addToHistory(equation + " → x = " + root);
+        return;
+    }
+    const sqrtDisc = Math.sqrt(discriminant);
+    const root1 = roundResult((-b + sqrtDisc) / (2 * a));
+    const root2 = roundResult((-b - sqrtDisc) / (2 * a));
+    out.textContent = "x = " + root1 + " or x = " + root2;
+    display.innerText = root1 + ", " + root2;
+    addToHistory(equation + " → x = " + root1 + ", " + root2);
 }
