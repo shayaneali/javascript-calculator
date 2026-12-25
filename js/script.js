@@ -505,3 +505,32 @@ function solveQuadratic() {
     display.innerText = root1 + ", " + root2;
     addToHistory(equation + " → x = " + root1 + ", " + root2);
 }
+
+// BMI calculator mode: height in centimetres and weight in kilograms.
+// BMI = kg / (height in metres)², shown to one decimal place with its
+// category. The result also goes to the main display and history.
+function calculateBmi() {
+    const heightRaw = document.getElementById("bmiHeightInput").value.trim();
+    const weightRaw = document.getElementById("bmiWeightInput").value.trim();
+    const heightCm = Number(heightRaw);
+    const weightKg = Number(weightRaw);
+    const out = document.getElementById("bmiResult");
+    if (heightRaw === "" || weightRaw === "" || !Number.isFinite(heightCm) || !Number.isFinite(weightKg)) {
+        out.textContent = "Enter your height and weight";
+        return;
+    }
+    if (heightCm < 50 || heightCm > 300 || weightKg < 2 || weightKg > 500) {
+        out.textContent = "Enter a realistic height (50–300 cm) and weight (2–500 kg)";
+        return;
+    }
+    const heightM = heightCm / 100;
+    const bmi = weightKg / (heightM * heightM);
+    const category = bmi < 18.5 ? "Underweight"
+        : bmi < 25 ? "Healthy weight"
+        : bmi < 30 ? "Overweight"
+        : "Obese";
+    const shown = bmi.toFixed(1);
+    out.textContent = "BMI = " + shown + " (" + category + ")";
+    display.innerText = shown;
+    addToHistory("BMI: " + weightKg + " kg, " + heightCm + " cm = " + shown + " (" + category + ")");
+}
