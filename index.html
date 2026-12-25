@@ -101,6 +101,14 @@
       <button type="button" onclick="solveQuadratic()">Solve</button></div>
       <div id="quadraticResult" aria-live="polite"></div>
     </div>
+    <!-- BMI calculator mode -->
+    <div class="converter-panel bmi-panel">
+      <h2>BMI calculator</h2>
+      <div><label>Height (cm) <input id="bmiHeightInput" type="number" step="any" min="0" aria-label="Height in centimetres"></label>
+      <label>Weight (kg) <input id="bmiWeightInput" type="number" step="any" min="0" aria-label="Weight in kilograms"></label>
+      <button type="button" onclick="calculateBmi()">Calculate</button></div>
+      <div id="bmiResult" aria-live="polite"></div>
+    </div>
     <!-- keyboard shortcuts help modal -->
     <div class="modal-overlay hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
         <div class="modal">
