@@ -109,6 +109,39 @@
       <button type="button" onclick="calculateBmi()">Calculate</button></div>
       <div id="bmiResult" aria-live="polite"></div>
     </div>
+    <!-- currency converter with live exchange rates -->
+    <div class="converter-panel currency-panel">
+      <h2>Currency converter</h2>
+      <div><label>Amount <input id="currencyAmountInput" type="number" step="any" min="0" value="1" aria-label="Amount to convert"></label>
+      <select id="currencyFrom" aria-label="Convert from currency">
+        <option value="USD" selected>USD — US Dollar</option>
+        <option value="EUR">EUR — Euro</option>
+        <option value="GBP">GBP — British Pound</option>
+        <option value="JPY">JPY — Japanese Yen</option>
+        <option value="AUD">AUD — Australian Dollar</option>
+        <option value="CAD">CAD — Canadian Dollar</option>
+        <option value="CHF">CHF — Swiss Franc</option>
+        <option value="CNY">CNY — Chinese Yuan</option>
+        <option value="INR">INR — Indian Rupee</option>
+        <option value="SGD">SGD — Singapore Dollar</option>
+      </select>
+      <button type="button" onclick="swapCurrencies()" aria-label="Swap currencies">⇄</button>
+      <select id="currencyTo" aria-label="Convert to currency">
+        <option value="USD">USD — US Dollar</option>
+        <option value="EUR" selected>EUR — Euro</option>
+        <option value="GBP">GBP — British Pound</option>
+        <option value="JPY">JPY — Japanese Yen</option>
+        <option value="AUD">AUD — Australian Dollar</option>
+        <option value="CAD">CAD — Canadian Dollar</option>
+        <option value="CHF">CHF — Swiss Franc</option>
+        <option value="CNY">CNY — Chinese Yuan</option>
+        <option value="INR">INR — Indian Rupee</option>
+        <option value="SGD">SGD — Singapore Dollar</option>
+      </select>
+      <button type="button" id="currencyConvertBtn" onclick="convertCurrency()">Convert</button></div>
+      <div id="currencyResult" aria-live="polite"></div>
+      <p class="currency-note">Live rates from frankfurter.app (European Central Bank reference rates).</p>
+    </div>
     <!-- keyboard shortcuts help modal -->
     <div class="modal-overlay hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
         <div class="modal">
