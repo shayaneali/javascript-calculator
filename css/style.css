@@ -262,3 +262,12 @@ body.light .quadratic-panel{color:#111111}
 .bmi-panel h2{font-size:18px;margin-bottom:.25rem}
 .bmi-panel button{width:auto;height:32px;padding:0 16px;border-radius:16px;font-size:14px}
 body.light .bmi-panel{color:#111111}
+
+/* Currency converter panel (live rates from frankfurter.app) */
+.currency-panel{color:#c7c7c7}
+.currency-panel h2{font-size:18px;margin-bottom:.25rem}
+.currency-panel button{width:auto;height:32px;padding:0 16px;border-radius:16px;font-size:14px}
+.currency-panel button:disabled{opacity:.5;cursor:not-allowed}
+.currency-panel select{max-width:190px}
+.currency-note{font-size:12px;opacity:.75}
+body.light .currency-panel{color:#111111}
