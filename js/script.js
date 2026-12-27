@@ -534,3 +534,69 @@ function calculateBmi() {
     display.innerText = shown;
     addToHistory("BMI: " + weightKg + " kg, " + heightCm + " cm = " + shown + " (" + category + ")");
 }
+
+// Currency converter with live exchange rates from frankfurter.app
+// (free, no API key; European Central Bank reference rates). A failed
+// fetch shows a clear message instead of breaking the calculator, and
+// converting a currency to itself needs no network call at all.
+function swapCurrencies() {
+    const from = document.getElementById("currencyFrom");
+    const to = document.getElementById("currencyTo");
+    const previousFrom = from.value;
+    from.value = to.value;
+    to.value = previousFrom;
+}
+
+function formatCurrency(amount, code) {
+    try {
+        return new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: code,
+            maximumFractionDigits: 2
+        }).format(amount);
+    } catch (e) {
+        return amount.toFixed(2) + " " + code;
+    }
+}
+
+async function convertCurrency() {
+    const amountRaw = document.getElementById("currencyAmountInput").value.trim();
+    const amount = Number(amountRaw);
+    const from = document.getElementById("currencyFrom").value;
+    const to = document.getElementById("currencyTo").value;
+    const out = document.getElementById("currencyResult");
+    const btn = document.getElementById("currencyConvertBtn");
+    if (amountRaw === "" || !Number.isFinite(amount) || amount < 0) {
+        out.textContent = "Enter an amount to convert";
+        return;
+    }
+    if (from === to) {
+        out.textContent = formatCurrency(amount, from) + " = " + formatCurrency(amount, to);
+        display.innerText = String(roundResult(amount));
+        addToHistory(amount + " " + from + " = " + roundResult(amount) + " " + to);
+        return;
+    }
+    btn.disabled = true;
+    out.textContent = "Fetching live rate…";
+    try {
+        const url = "https://api.frankfurter.app/latest?amount=" + encodeURIComponent(amount)
+            + "&from=" + encodeURIComponent(from)
+            + "&to=" + encodeURIComponent(to);
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Rate request failed (" + response.status + ")");
+        const data = await response.json();
+        const converted = data && data.rates ? Number(data.rates[to]) : NaN;
+        if (!Number.isFinite(converted)) throw new Error("No rate returned for " + to);
+        const rateNote = amount > 0
+            ? "  (1 " + from + " = " + (converted / amount).toFixed(4) + " " + to
+                + (data.date ? ", rate date " + data.date : "") + ")"
+            : "";
+        out.textContent = formatCurrency(amount, from) + " = " + formatCurrency(converted, to) + rateNote;
+        display.innerText = String(roundResult(converted));
+        addToHistory(amount + " " + from + " = " + roundResult(converted) + " " + to);
+    } catch (e) {
+        out.textContent = "Could not fetch live exchange rates — check your connection and try again.";
+    } finally {
+        btn.disabled = false;
+    }
+}
